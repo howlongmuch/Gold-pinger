@@ -610,14 +610,18 @@ DATA:
 """
     try:
         r = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {GROQ}", "Content-Type": "application/json"},
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {GROQ}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://github.com",
+                "X-Title": "Gold-pinger",
+            },
             json={
-                "model": "openai/gpt-oss-120b",
+                "model": "meta-llama/llama-3.3-70b-instruct:free",
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.2,
-                "max_tokens": 3000,
-                "reasoning_effort": "low",
+                "max_tokens": 1500,
             },
             timeout=60,
         )
@@ -672,14 +676,18 @@ def gold_impact(headline):
         )
         try:
             r = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {GROQ}", "Content-Type": "application/json"},
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {GROQ}",
+                    "Content-Type": "application/json",
+                    "HTTP-Referer": "https://github.com",
+                    "X-Title": "Gold-pinger",
+                },
                 json={
-                    "model": "openai/gpt-oss-120b",
+                    "model": "meta-llama/llama-3.3-70b-instruct:free",
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.2,
                     "max_tokens": 250,
-                    "reasoning_effort": "low",
                 },
                 timeout=25,
             )
