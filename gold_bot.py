@@ -618,7 +618,7 @@ DATA:
                 "X-Title": "Gold-pinger",
             },
             json={
-                "model": "openrouter/free",
+                "model": "deepseek/deepseek-chat-v3-0324:free",
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.2,
                 "max_tokens": 1500,
@@ -626,7 +626,11 @@ DATA:
             timeout=60,
         )
         r.raise_for_status()
-        text = r.json()["choices"][0]["message"]["content"].strip()
+        content = r.json()["choices"][0]["message"]["content"]
+        text = content.strip() if content is not None else ""
+        if not text:
+            log("AI returned empty content, falling back.")
+            return None
         result = {}
         for key in ["VERDICT", "CONVICTION", "FIRST", "THEN", "WHY", "AGAINST",
                     "CATALYST", "SIGNAL", "FLIP"]:
@@ -684,15 +688,18 @@ def gold_impact(headline):
                     "X-Title": "Gold-pinger",
                 },
                 json={
-                    "model": "openrouter/free",
+                    "model": "deepseek/deepseek-chat-v3-0324:free",
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.2,
-                    "max_tokens": 250,
+                    "max_tokens": 800,
                 },
                 timeout=25,
             )
             r.raise_for_status()
-            text = r.json()["choices"][0]["message"]["content"]
+            content = r.json()["choices"][0]["message"]["content"]
+            text = content if content is not None else ""
+            if not text:
+                log("Gold impact AI returned empty content.")
             def grab(key):
                 m = re.search(rf"^{key}:\s*(.+)$", text, re.MULTILINE | re.IGNORECASE)
                 return m.group(1).strip() if m else ""
